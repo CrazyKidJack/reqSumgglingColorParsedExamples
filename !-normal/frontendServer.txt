@@ -1,0 +1,10 @@
+{[!!!victim!!!]GET /admin HTTP/1.1
+Host: some.site.com
+????: ??????[!!!inject headers!!!]
+
+}[!!!recv response 1 here!!!]{[!!!victim!!!]GET /admin HTTP/1.1
+Host: some.site.com
+Cookies: token=asdf
+????: ??????[!!!inject headers!!!]
+
+}[!!!recv response 2 here!!!]{

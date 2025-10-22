@@ -1,0 +1,4 @@
+{[!!!victim!!!]GET /index.asp HTTP/1.1
+Host: <redacted>
+
+}[!!!recv response 3 - contains attacker <script>... in body!!!]{

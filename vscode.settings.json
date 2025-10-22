@@ -1,0 +1,57 @@
+{
+  "editor.renderWhitespace": "all",
+  "render-special-chars.include": [
+    "0000-001F",
+    "007F"
+  ],
+  "render-special-chars.except": [],
+  "highlight.regexes": {
+  
+
+    // "(\\{|\\})": { // A regex will be created from this string, don't forget to double escape it
+    //   "regexFlags": "g", // Flags used when building this regex
+    //   "decorations": [ // Decoration options to apply to the capturing groups
+    //     { "color": "red" } // Decoration options to apply to the second capturing group, in this case ":"
+    //   ]
+    // },
+    "(\\[!!!(?!attacker!!!)(?!victim!!!)(?!hidden)(?!visible)[^!]*?!!!\\])": {
+      "regexFlags": "sg",
+      "decorations": [
+        { "backgroundColor": "#ffff007c", "color": "black" }
+      ]
+    },
+    "(\\[!!!(?!attacker!!!)(?!victim!!!)[^!]*?response[^!]*?!!!\\])": {
+      "regexFlags": "sg",
+      "decorations": [
+        { "backgroundColor": "#8acffdab", "color": "black" }
+      ]
+    },
+    "(\\[!!!(?:(?:hidden)|(?:visible))[^!]*?!!!\\])": {
+      "regexFlags": "sg",
+      "decorations": [
+        { "backgroundColor": "#74cf408a", "color": "black" }
+      ]
+    },
+    "((?!\\{)\\[!!!victim!!!\\])": {
+      "regexFlags": "sg",
+      "decorations": [
+        { "backgroundColor": "#ff8800", "color": "black" }
+      ]
+    },
+    "(\\{\\[!!!attacker!!!\\])(.*?)(\\})(?=\\{|\\[)": {
+      "regexFlags": "sg",
+      "decorations": [
+        { "backgroundColor": "red", "color": "black" }, { "color": "red" }, { "backgroundColor": "red", "color": "black" }
+      ]
+    },
+    "(\\{\\[!!!victim!!!\\])(.*?)(\\})(?=\\{|\\[)": {
+      "regexFlags": "sg",
+      "decorations": [
+        { "backgroundColor": "#ff8800", "color": "black" }, { "color": "#ff8800" }, { "backgroundColor": "#ff8800", "color": "black" }
+      ]
+    }
+  },
+  "render-special-chars.color": "#AAAAAA",
+  "render-special-chars.borderColor": "#AAAAAA",
+  "editor.minimap.enabled": false
+}

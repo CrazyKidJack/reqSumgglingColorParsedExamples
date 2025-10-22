@@ -1,0 +1,6 @@
+{[!!!victim!!!]GET / HTTP/1.1
+Host: vulnerable-website.com
+Cookie: session=jJNLJs2RKpbg9EQ7iWrcfzwaTvMw81Rj
+Some-Other-Header: blah
+
+}[!!!recv response 2 here!!!]{

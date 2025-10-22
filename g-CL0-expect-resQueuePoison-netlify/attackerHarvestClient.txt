@@ -1,0 +1,4 @@
+{[!!!attacker!!!]GET / HTTP/1.1
+Host: <redacted-netlify>
+
+}[!!!recv response 3 with token here!!!]{

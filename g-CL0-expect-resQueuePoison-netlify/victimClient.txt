@@ -1,0 +1,4 @@
+{[!!!victim!!!]POST /authenticate HTTP/1.1
+Host: ???
+
+}[!!!recv response 2 here!!!]{

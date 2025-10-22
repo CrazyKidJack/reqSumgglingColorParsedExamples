@@ -1,0 +1,4 @@
+{[!!!victim!!!]GET /admin HTTP/1.1
+Host: some.site.com
+
+}[!!!recv response 1 here!!!]{

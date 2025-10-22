@@ -1,0 +1,8 @@
+HTTP/1.1 302 Found
+Location: /login
+
+HTTP/1.1 200 OK
+Content-Type: application/html
+[headers]
+
+[body]

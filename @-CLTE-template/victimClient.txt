@@ -1,0 +1,4 @@
+{[!!!victim!!!]GET / HTTP/1.1
+Host: blah
+
+}[!!!recv response 2 here - 501 error!!!]{

@@ -1,0 +1,4 @@
+{[!!!victim!!!]GET / HTTP/1.1
+Host: <redacted>
+
+}[!!!recv response 2!!!]{

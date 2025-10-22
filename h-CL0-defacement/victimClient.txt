@@ -1,0 +1,4 @@
+{[!!!victim!!!]GET /anything HTTP/1.1
+Host: auth.lastpass.com
+
+}[!!!recv response 2 from sky.com here!!!]{
